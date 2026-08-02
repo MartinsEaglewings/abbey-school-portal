@@ -5,19 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Abbey School Portal</title>
     <style>
-        :root { --dark: #0f172a; --primary: #1e3a8a; --accent: #2563eb; --bg: #f8fafc; }
-        body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); margin: 0; color: #1e293b; }
-        header { background: var(--dark); color: white; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); }
-        header h1 { margin: 0; font-size: 1.4rem; display: flex; align-items: center; gap: 0.5rem; }
-        .nav-btn { background: var(--accent); color: white; text-decoration: none; padding: 0.5rem 1.2rem; border-radius: 6px; font-weight: 600; font-size: 0.9rem; }
-        .container { max-width: 1000px; margin: 2rem auto; padding: 0 1rem; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f8fafc; margin: 0; color: #1e293b; }
+        header { background: #0f172a; color: white; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+        header h1 { margin: 0; font-size: 1.4rem; }
+        .nav-btn { background: #2563eb; color: white; text-decoration: none; padding: 0.5rem 1.2rem; border-radius: 6px; font-weight: 600; }
+        .container { max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
         .hero { background: linear-gradient(135deg, #1e3a8a, #3b82f6); color: white; padding: 2rem; border-radius: 12px; margin-bottom: 2rem; }
-        .hero h2 { margin-top: 0; font-size: 1.8rem; }
-        .badge { background: rgba(255,255,255,0.2); padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.8rem; }
-        .card { background: white; padding: 1.8rem; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); margin-bottom: 1.5rem; }
-        .announcement { border-left: 4px solid var(--accent); background: #f1f5f9; padding: 1rem; border-radius: 0 8px 8px 0; margin-top: 1rem; }
-        .announcement h4 { margin: 0 0 0.3rem 0; color: var(--primary); }
-        .meta { font-size: 0.8rem; color: #64748b; margin-bottom: 0.5rem; }
+        .card { background: white; padding: 1.8rem; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); margin-bottom: 1.5rem; }
+        .announcement { border-left: 4px solid #2563eb; background: #f1f5f9; padding: 1rem; border-radius: 0 8px 8px 0; margin-top: 1rem; }
     </style>
 </head>
 <body>
@@ -25,27 +20,24 @@
         <h1>🏛️ Abbey School Portal</h1>
         <div>
             {% if session.get('user') %}
-                <a href="/dashboard/{{ session['role'] }}" class="nav-btn">Go to Dashboard ({{ session['role']|capitalize }})</a>
+                <a href="/dashboard/{{ session['role'] }}" class="nav-btn">Dashboard</a>
                 <a href="/logout" style="color: #94a3b8; margin-left: 1rem; text-decoration: none;">Logout</a>
             {% else %}
                 <a href="/login" class="nav-btn">Portal Login</a>
             {% endif %}
         </div>
     </header>
-
     <div class="container">
         <div class="hero">
-            <h2>Welcome to Abbey School Academic Portal</h2>
-            <p>Unified digital environment for Students, Teaching Faculty, and Administrators.</p>
-            <span class="badge">System Engine Status: {{ core_status }}</span>
+            <h2>Welcome to Abbey School Portal</h2>
+            <p>Status: <strong>{{ engine_status }}</strong></p>
         </div>
-
         <div class="card">
-            <h3>📢 Official School Notice Board</h3>
+            <h3>Campus Announcements</h3>
             {% for item in announcements %}
                 <div class="announcement">
                     <h4>{{ item.title }}</h4>
-                    <div class="meta">Posted on {{ item.date }} by <strong>{{ item.author }}</strong></div>
+                    <p style="margin: 0.3rem 0; color: #64748b; font-size: 0.85rem;">{{ item.date }} — {{ item.author }}</p>
                     <p style="margin: 0;">{{ item.content }}</p>
                 </div>
             {% endfor %}
