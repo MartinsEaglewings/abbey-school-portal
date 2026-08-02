@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Install python requirements
+# Install Python dependencies
 pip install -r requirements.txt
 
-# Compile C program into executable binary
-gcc cpp/portal_core.c -o cpp/portal_core
+# Compile C authentication binary
+gcc cpp/auth_core.c -o cpp/auth_core

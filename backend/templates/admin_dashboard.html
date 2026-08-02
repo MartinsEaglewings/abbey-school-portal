@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Portal - Abbey School</title>
+    <style>
+        body { font-family: 'Segoe UI', system-ui, sans-serif; background: #f8fafc; margin: 0; }
+        header { background: #7c2d12; color: white; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+        .container { max-width: 1000px; margin: 2rem auto; padding: 0 1rem; }
+        .card { background: white; padding: 1.5rem; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); margin-bottom: 1.5rem; }
+        table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+        th, td { padding: 0.75rem; text-align: left; border-bottom: 1px solid #e2e8f0; }
+        th { background: #fff7ed; color: #9a3412; }
+        input { padding: 0.5rem; border: 1px solid #cbd5e1; border-radius: 4px; margin-right: 0.5rem; }
+        button { background: #7c2d12; color: white; border: none; padding: 0.55rem 1rem; border-radius: 4px; font-weight: bold; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <header>
+        <h2>⚙️ Executive Administration Portal</h2>
+        <div>
+            <span>Admin: <strong>{{ session.get('user') }}</strong></span>
+            <a href="/logout" style="color: white; margin-left: 1.5rem; text-decoration: none; font-weight: bold;">Logout</a>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="card">
+            <h3>Quick Student Registration</h3>
+            <form action="/dashboard/admin" method="POST" style="display: flex; gap: 0.5rem; margin-top: 0.8rem;">
+                <input type="hidden" name="action" value="add_student">
+                <input type="text" name="name" placeholder="Full Student Name" required>
+                <input type="text" name="grade" placeholder="Grade (e.g. Grade 10)" required>
+                <button type="submit">Register Student</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <h3>Registered Students Directory</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Grade</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for student in students %}
+                    <tr>
+                        <td>{{ student.id }}</td>
+                        <td>{{ student.name }}</td>
+                        <td>{{ student.grade }}</td>
+                        <td>{{ student.status }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="card">
+            <h3>Faculty Directory</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Faculty Name</th>
+                        <th>Subject</th>
+                        <th>Department</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for teacher in teachers %}
+                    <tr>
+                        <td>{{ teacher.id }}</td>
+                        <td>{{ teacher.name }}</td>
+                        <td>{{ teacher.subject }}</td>
+                        <td>{{ teacher.department }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

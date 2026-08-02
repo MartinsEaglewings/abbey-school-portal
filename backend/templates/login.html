@@ -3,28 +3,52 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - Abbey School Portal</title>
+    <title>Abbey School Portal - Login</title>
     <style>
-        body { font-family: 'Segoe UI', Arial, sans-serif; background: #f0f4f8; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
-        .box { background: white; padding: 2rem; border-radius: 10px; width: 320px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
-        h2 { margin-top: 0; color: #0f172a; text-align: center; }
-        input { width: 100%; padding: 0.6rem; margin: 0.4rem 0 1.2rem 0; box-sizing: border-box; border: 1px solid #cbd5e1; border-radius: 6px; }
-        button { width: 100%; padding: 0.7rem; background: #2563eb; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: 600; }
-        p { text-align: center; font-size: 0.9rem; margin-top: 1rem; color: #64748b; }
-        a { color: #2563eb; text-decoration: none; }
+        :root { --primary: #1e3a8a; --accent: #2563eb; --bg: #f1f5f9; }
+        body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
+        .login-card { background: white; padding: 2.5rem; border-radius: 12px; width: 360px; box-shadow: 0 10px 25px rgba(0,0,0,0.08); border-top: 6px solid var(--primary); }
+        h2 { margin: 0 0 0.5rem 0; color: var(--primary); font-size: 1.6rem; text-align: center; }
+        p.sub { text-align: center; color: #64748b; margin-bottom: 1.5rem; font-size: 0.85rem; }
+        label { font-weight: 600; color: #334155; font-size: 0.85rem; display: block; margin-top: 1rem; }
+        input { width: 100%; padding: 0.65rem; margin-top: 0.3rem; box-sizing: border-box; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.95rem; }
+        button { width: 100%; padding: 0.75rem; background: var(--primary); color: white; border: none; border-radius: 6px; margin-top: 1.5rem; font-weight: 700; cursor: pointer; }
+        .flash { background: #fee2e2; color: #991b1b; padding: 0.7rem; border-radius: 6px; font-size: 0.85rem; margin-bottom: 1rem; text-align: center; }
+        .demo-credentials { background: #e0f2fe; border: 1px solid #bae6fd; padding: 0.8rem; border-radius: 6px; margin-top: 1.2rem; font-size: 0.78rem; color: #0369a1; }
     </style>
 </head>
 <body>
-    <div class="box">
-        <h2>Abbey Portal Login</h2>
+    <div class="login-card">
+        <h2>🏛️ Abbey Portal</h2>
+        <p class="sub">Authenticating via Compiled C Core</p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
         <form action="/login" method="POST">
-            <label>Username</label>
-            <input type="text" name="username" required placeholder="Enter username">
+            <label>School Email Address</label>
+            <input type="email" name="email" required placeholder="user@abbey.edu">
+
             <label>Password</label>
             <input type="password" name="password" required placeholder="Enter password">
-            <button type="submit">Log In</button>
+
+            <label>Security PIN <small style="color: #64748b;">(For Faculty & Admin)</small></label>
+            <input type="password" name="pin" placeholder="Enter PIN if applicable">
+
+            <button type="submit">Sign In</button>
         </form>
-        <p>Don't have an account? <a href="/signup">Sign up</a></p>
+
+        <div class="demo-credentials">
+            <strong>Registered Demo Logins (C Core):</strong><br>
+            • Student: <code>student@abbey.edu</code> / <code>student123</code><br>
+            • Teacher: <code>teacher@abbey.edu</code> / <code>teacher123</code> (PIN: <code>1234</code>)<br>
+            • Admin: <code>admin@abbey.edu</code> / <code>admin123</code> (PIN: <code>9999</code>)
+        </div>
     </div>
 </body>
 </html>
