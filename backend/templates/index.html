@@ -5,14 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Abbey School Portal</title>
     <style>
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f8fafc; margin: 0; color: #1e293b; }
-        header { background: #0f172a; color: white; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; }
-        header h1 { margin: 0; font-size: 1.4rem; }
-        .nav-btn { background: #2563eb; color: white; text-decoration: none; padding: 0.5rem 1.2rem; border-radius: 6px; font-weight: 600; }
+        :root { --green: #15803d; --red: #991b1b; --bg: #f4f7f4; }
+        body { font-family: 'Segoe UI', Tahoma, sans-serif; background: var(--bg); margin: 0; color: #1c1c1c; }
+        header { background: var(--green); color: white; padding: 1.2rem 2rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 5px solid var(--red); }
+        header h1 { margin: 0; font-size: 1.5rem; }
+        .nav-btn { background: var(--red); color: white; text-decoration: none; padding: 0.5rem 1.2rem; border-radius: 6px; font-weight: 600; margin-left: 0.5rem; }
         .container { max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
-        .hero { background: linear-gradient(135deg, #1e3a8a, #3b82f6); color: white; padding: 2rem; border-radius: 12px; margin-bottom: 2rem; }
-        .card { background: white; padding: 1.8rem; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); margin-bottom: 1.5rem; }
-        .announcement { border-left: 4px solid #2563eb; background: #f1f5f9; padding: 1rem; border-radius: 0 8px 8px 0; margin-top: 1rem; }
+        .hero { background: var(--red); color: white; padding: 2rem; border-radius: 10px; margin-bottom: 2rem; }
+        .card { background: white; padding: 1.8rem; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.06); margin-bottom: 1.5rem; border-left: 6px solid var(--green); }
+        .item-box { background: #f0fdf4; border: 1px solid #bbf7d0; padding: 1rem; border-radius: 6px; margin-top: 1rem; }
     </style>
 </head>
 <body>
@@ -21,23 +22,24 @@
         <div>
             {% if session.get('user') %}
                 <a href="/dashboard/{{ session['role'] }}" class="nav-btn">Dashboard</a>
-                <a href="/logout" style="color: #94a3b8; margin-left: 1rem; text-decoration: none;">Logout</a>
+                <a href="/logout" style="color: white; margin-left: 1rem; text-decoration: none;">Logout</a>
             {% else %}
-                <a href="/login" class="nav-btn">Portal Login</a>
+                <a href="/login" class="nav-btn">Login</a>
+                <a href="/signup" class="nav-btn" style="background: white; color: var(--green);">Sign Up</a>
             {% endif %}
         </div>
     </header>
     <div class="container">
         <div class="hero">
             <h2>Welcome to Abbey School Portal</h2>
-            <p>Status: <strong>{{ engine_status }}</strong></p>
+            <p>System Engine: <strong>{{ engine_status }}</strong></p>
         </div>
         <div class="card">
-            <h3>Campus Announcements</h3>
+            <h3 style="color: var(--green);">📢 Campus Announcements</h3>
             {% for item in announcements %}
-                <div class="announcement">
-                    <h4>{{ item.title }}</h4>
-                    <p style="margin: 0.3rem 0; color: #64748b; font-size: 0.85rem;">{{ item.date }} — {{ item.author }}</p>
+                <div class="item-box">
+                    <h4 style="margin: 0; color: var(--red);">{{ item.title }}</h4>
+                    <p style="margin: 0.2rem 0; color: #64748b; font-size: 0.85rem;">{{ item.date }} — {{ item.author }}</p>
                     <p style="margin: 0;">{{ item.content }}</p>
                 </div>
             {% endfor %}

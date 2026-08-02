@@ -3,12 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student - Abbey School Portal</title>
+    <title>Student Dashboard - Abbey Portal</title>
     <style>
-        body { font-family: sans-serif; background: #f8fafc; margin: 0; }
-        header { background: #0284c7; color: white; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+        body { font-family: sans-serif; background: #f4f7f4; margin: 0; }
+        header { background: #15803d; color: white; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 4px solid #991b1b; }
         .container { max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
-        .card { background: white; padding: 1.5rem; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.05); margin-bottom: 1.5rem; }
+        .card { background: white; padding: 1.5rem; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.05); margin-bottom: 1.5rem; border-left: 5px solid #15803d; }
+        select, textarea { width: 100%; padding: 0.6rem; margin-top: 0.4rem; box-sizing: border-box; border: 1px solid #cbd5e1; border-radius: 6px; }
+        button { background: #991b1b; color: white; border: none; padding: 0.6rem 1.2rem; border-radius: 4px; margin-top: 0.8rem; font-weight: bold; cursor: pointer; }
+        .flash { background: #dcfce7; color: #166534; padding: 0.6rem; border-radius: 6px; font-size: 0.85rem; margin-bottom: 1rem; }
     </style>
 </head>
 <body>
@@ -17,9 +20,49 @@
         <div><span>Welcome, {{ session.get('user') }}</span> <a href="/logout" style="color: white; margin-left: 1rem;">Logout</a></div>
     </header>
     <div class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
         <div class="card">
-            <h3>Student Dashboard</h3>
-            <p>Academic Status: <strong>Enrolled & Active</strong></p>
+            <h3 style="color: #15803d; margin-top: 0;">📤 Submit Assignment</h3>
+            <form action="/dashboard/student" method="POST">
+                <label>Select Assignment</label>
+                <select name="assignment_title" required>
+                    {% for item in assignments %}
+                        <option value="{{ item.title }}">{{ item.title }} (Due: {{ item.due }})</option>
+                    {% endfor %}
+                </select>
+                <label style="margin-top: 0.8rem; display: block;">Your Submission / Work</label>
+                <textarea name="content" rows="4" placeholder="Enter your response or text here..." required></textarea>
+                <button type="submit">Submit Assignment</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <h3 style="color: #991b1b; margin-top: 0;">📋 Class Assignments</h3>
+            {% for item in assignments %}
+                <div style="background: #fef2f2; padding: 0.8rem; border-radius: 6px; margin-bottom: 0.8rem;">
+                    <strong>{{ item.title }}</strong> <small style="color: #991b1b;">(Due: {{ item.due }})</small>
+                    <p style="margin: 0.3rem 0 0 0;">{{ item.description }}</p>
+                </div>
+            {% endfor %}
+        </div>
+
+        <div class="card">
+            <h3 style="color: #15803d; margin-top: 0;">✅ My Submissions</h3>
+            {% for sub in submissions %}
+                <div style="background: #f0fdf4; padding: 0.8rem; border-radius: 6px; margin-bottom: 0.8rem;">
+                    <strong>{{ sub.assignment_title }}</strong> - <small>{{ sub.date }}</small>
+                    <p style="margin: 0.3rem 0 0 0;">{{ sub.content }}</p>
+                </div>
+            {% else %}
+                <p style="color: #64748b;">No submissions yet.</p>
+            {% endfor %}
         </div>
     </div>
 </body>

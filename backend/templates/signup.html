@@ -5,28 +5,61 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sign Up - Abbey School Portal</title>
     <style>
-        body { font-family: 'Segoe UI', Arial, sans-serif; background: #f0f4f8; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
-        .box { background: white; padding: 2rem; border-radius: 10px; width: 320px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
-        h2 { margin-top: 0; color: #0f172a; text-align: center; }
-        input { width: 100%; padding: 0.6rem; margin: 0.4rem 0 1.2rem 0; box-sizing: border-box; border: 1px solid #cbd5e1; border-radius: 6px; }
-        button { width: 100%; padding: 0.7rem; background: #059669; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: 600; }
-        p { text-align: center; font-size: 0.9rem; margin-top: 1rem; color: #64748b; }
-        a { color: #2563eb; text-decoration: none; }
+        body { font-family: sans-serif; background: #f4f7f4; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
+        .card { background: white; padding: 2rem; border-radius: 10px; width: 340px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); border-top: 6px solid #15803d; }
+        h2 { margin-top: 0; color: #15803d; text-align: center; }
+        label { font-weight: 600; font-size: 0.85rem; color: #334155; display: block; margin-top: 1rem; }
+        input, select { width: 100%; padding: 0.6rem; margin-top: 0.3rem; box-sizing: border-box; border: 1px solid #cbd5e1; border-radius: 6px; }
+        button { width: 100%; padding: 0.75rem; background: #991b1b; color: white; border: none; border-radius: 6px; margin-top: 1.5rem; font-weight: bold; cursor: pointer; }
+        .pin-box { display: none; background: #fef2f2; padding: 0.8rem; border-radius: 6px; border: 1px solid #fecaca; margin-top: 1rem; }
+        .flash { background: #fee2e2; color: #991b1b; padding: 0.6rem; border-radius: 6px; font-size: 0.85rem; margin-bottom: 1rem; text-align: center; }
     </style>
 </head>
 <body>
-    <div class="box">
-        <h2>Create Account</h2>
+    <div class="card">
+        <h2>📝 Register Account</h2>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
         <form action="/signup" method="POST">
-            <label>Full Name</label>
-            <input type="text" name="name" required placeholder="Full Name">
+            <label>Select Account Type</label>
+            <select name="role" id="roleSelect" onchange="togglePin()" required>
+                <option value="student">Student</option>
+                <option value="teacher">Teacher / Admin</option>
+            </select>
             <label>Username</label>
-            <input type="text" name="username" required placeholder="Choose Username">
+            <input type="text" name="username" required placeholder="Choose a username">
             <label>Password</label>
-            <input type="password" name="password" required placeholder="Create Password">
-            <button type="submit">Sign Up</button>
+            <input type="password" name="password" required placeholder="Choose a password">
+            
+            <div class="pin-box" id="pinBox">
+                <label style="margin: 0; color: #991b1b;">Teacher Security PIN</label>
+                <input type="password" name="pin" id="pinInput" placeholder="Enter PIN (1234)">
+            </div>
+
+            <button type="submit">Create Account</button>
         </form>
-        <p>Already registered? <a href="/login">Log in</a></p>
+        <p style="text-align: center; font-size: 0.85rem; margin-top: 1rem;">
+            Already have an account? <a href="/login" style="color: #15803d; font-weight: bold;">Log In</a>
+        </p>
     </div>
+    <script>
+        function togglePin() {
+            var role = document.getElementById('roleSelect').value;
+            var box = document.getElementById('pinBox');
+            var pin = document.getElementById('pinInput');
+            if (role === 'teacher') {
+                box.style.display = 'block';
+                pin.required = true;
+            } else {
+                box.style.display = 'none';
+                pin.required = false;
+            }
+        }
+    </script>
 </body>
 </html>

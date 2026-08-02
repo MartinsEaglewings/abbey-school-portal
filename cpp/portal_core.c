@@ -1,6 +1,6 @@
 #include <stdio.h>
 
 int main() {
-    printf("Abbey School Portal Engine Active\n");
+    printf("Abbey Portal C-Engine Operational\n");
     return 0;
 }
