@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - Abbey School Portal</title>
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #f0f4f8; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .box { background: white; padding: 2rem; border-radius: 10px; width: 320px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+        h2 { margin-top: 0; color: #0f172a; text-align: center; }
+        input { width: 100%; padding: 0.6rem; margin: 0.4rem 0 1.2rem 0; box-sizing: border-box; border: 1px solid #cbd5e1; border-radius: 6px; }
+        button { width: 100%; padding: 0.7rem; background: #059669; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: 600; }
+        p { text-align: center; font-size: 0.9rem; margin-top: 1rem; color: #64748b; }
+        a { color: #2563eb; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h2>Create Account</h2>
+        <form action="/signup" method="POST">
+            <label>Full Name</label>
+            <input type="text" name="name" required placeholder="Full Name">
+            <label>Username</label>
+            <input type="text" name="username" required placeholder="Choose Username">
+            <label>Password</label>
+            <input type="password" name="password" required placeholder="Create Password">
+            <button type="submit">Sign Up</button>
+        </form>
+        <p>Already registered? <a href="/login">Log in</a></p>
+    </div>
+</body>
+</html>

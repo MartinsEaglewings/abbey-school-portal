@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abbey School Portal</title>
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #f0f4f8; margin: 0; padding: 0; color: #333; }
+        header { background: #0f172a; color: white; padding: 1.2rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+        header h1 { margin: 0; font-size: 1.4rem; font-weight: 600; }
+        nav a { color: #93c5fd; text-decoration: none; margin-left: 1.2rem; font-weight: 600; }
+        .container { max-width: 850px; margin: 2rem auto; padding: 0 1rem; }
+        .card { background: white; padding: 1.8rem; border-radius: 10px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); margin-bottom: 1.5rem; }
+        .announcement { border-left: 4px solid #2563eb; background: #f8fafc; padding: 0.8rem 1rem; border-radius: 0 6px 6px 0; margin-top: 1rem; }
+        .announcement h4 { margin: 0 0 0.4rem 0; color: #1e293b; }
+        .announcement p { margin: 0; color: #475569; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🏛️ Abbey School Portal</h1>
+        <nav>
+            {% if session.get('user') %}
+                <span>Welcome, {{ session['user'] }}</span>
+                <a href="/logout">Logout</a>
+            {% else %}
+                <a href="/login">Login</a>
+                <a href="/signup">Sign Up</a>
+            {% endif %}
+        </nav>
+    </header>
+    <div class="container">
+        <div class="card">
+            <h2>Portal Overview</h2>
+            <p>Welcome to <strong>Abbey School Portal</strong>. Manage your student account and view campus news.</p>
+        </div>
+        <div class="card">
+            <h3>Recent Announcements</h3>
+            {% for item in announcements %}
+                <div class="announcement">
+                    <h4>{{ item.title }} <small style="color: #64748b; font-weight: normal;">— {{ item.date }}</small></h4>
+                    <p>{{ item.content }}</p>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>
